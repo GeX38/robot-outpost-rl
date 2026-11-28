@@ -83,5 +83,5 @@ python plot_baseline.py
 ## Идеи для улучшения
 
 - **IMPALA CNN.** Заменить Nature CNN свёрточным энкодером с остаточными блоками, сохранив DQN и бюджет. Архитектура и алгоритм IMPALA описаны в статье [Espeholt et al., 2018](https://arxiv.org/abs/1802.01561).
-- **DQN для Atari.** Проверить, помогает ли стек последних кадров различать приближение врагов и момент атаки. Попробовать изменение размера входа, сохраняя HUD.
-- **Модификации DQN.** В пошаговом практикуме на PyTorch отдельно разобраны Double DQN, Dueling DQN, приоритетная выборка из replay buffer, многошаговые обновления, Noisy Nets и C51. В конце эти методы объединяются в Rainbow. [Rainbow is all you need](https://github.com/Curt-Park/rainbow-is-all-you-need).
+- **Frame stack.** Подать сети несколько последних кадров вместе, чтобы по смене позиций она могла определить движение пришельцев. [Пример в Gymnasium](https://gymnasium.farama.org/api/wrappers/observation_wrappers/#gymnasium.wrappers.FrameStackObservation).
+- **Frame skip.** Повторять выбранное действие несколько ходов подряд. Каждый такой ход входит в бюджет 100 000 шагов среды. [Обработка кадров Atari в Gymnasium](https://gymnasium.farama.org/api/wrappers/misc_wrappers/#gymnasium.wrappers.AtariPreprocessing).
