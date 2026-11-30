@@ -1,0 +1,11 @@
+{
+  "checkpoint": "weights/recovery_no_history_s3.pt",
+  "method": "compact_no_history",
+  "training_seed": 3,
+  "checkpoint_steps": 30000,
+  "training_budget_per_seed": 100000,
+  "public_holdout_first_seed": 300000,
+  "public_holdout_episodes": 1000,
+  "public_holdout_mean": 99.858,
+  "public_holdout_wins": 982
+}
