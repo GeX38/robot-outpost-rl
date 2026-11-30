@@ -1,0 +1,16 @@
+{
+  "seed": 1,
+  "total_steps": 100000,
+  "no_mask": false,
+  "guidance": 0.0,
+  "prioritized": false,
+  "train_every": 4,
+  "n_step": 8,
+  "min_epsilon": 0.1,
+  "epsilon_decay": 30000,
+  "eval_episodes": 50,
+  "evaluate": null,
+  "evaluation_start": 200000,
+  "evaluation_episodes": 1000,
+  "eval_every": 10000
+}
