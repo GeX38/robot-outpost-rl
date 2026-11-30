@@ -21,7 +21,7 @@
 После [установки](README.md#установка-и-запуск):
 
 ```bash
-python run_experiment.py --method stages --root runs/repro --export repro-results
+uv run python run_experiment.py --method stages --root runs/repro --export repro-results
 ```
 
 Для отдельного варианта укажите, например, `--method rgb`. CSV сохраняются в `repro-results/`, общий график — в `runs/repro/learning_curves.png`.
@@ -29,7 +29,7 @@ python run_experiment.py --method stages --root runs/repro --export repro-result
 Замер времени на 10 000 шагах для каждого варианта:
 
 ```bash
-python run_experiment.py --method stages --benchmark --root runs/timing
+uv run python run_experiment.py --method stages --benchmark --root runs/timing
 ```
 
 ## Результаты
@@ -47,7 +47,7 @@ python run_experiment.py --method stages --benchmark --root runs/timing
 Для проверки взяли веса RecoveryNet-21 без истории на 30 000 шагах. На сидах оценки 200000–200499 лучшим оказался чекпоинт сида обучения 3. На отдельной тысяче эпизодов его средняя награда — **99,86 из 100**. Максимум достигнут в 982 эпизодах.
 
 ```bash
-python validate_recovery.py weights/recovery_no_history_s3.pt \
+uv run python validate_recovery.py weights/recovery_no_history_s3.pt \
   --first-seed 300000 --episodes 1000 --scores runs/public-check.csv
 ```
 

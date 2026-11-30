@@ -10,16 +10,15 @@ RecoveryNet-21 работает по одному RGB-кадру. Сеть вы�
 
 Линия — средняя награда, полоса — ±1 выборочное стандартное отклонение по трём сидам.
 
-[Эксперименты](RECOVERY.md) · [График всех вариантов](results/ablation.png) · [Чекпоинт](weights/submission.json)
+[Эксперименты](RECOVERY.md) · [График всех вариантов](results/ablation.png) · [Статистика](results/learning_curve_stats.csv) · [Чекпоинт](weights/submission.json)
 
 ## Установка и запуск
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt pytest
-python -m pytest -q
-python validate_recovery.py weights/recovery_no_history_s3.pt --first-seed 300000 --episodes 1000
+uv venv --python 3.12
+uv pip install --torch-backend=auto -r requirements.txt pytest
+uv run python -m pytest -q
+uv run python validate_recovery.py weights/recovery_no_history_s3.pt --first-seed 300000 --episodes 1000
 ```
 
 [Как повторить обучение](RECOVERY.md#полный-прогон).

@@ -155,10 +155,17 @@ def main():
                 )
 
     fig, ax = plt.subplots(figsize=(9, 5), layout="constrained")
+    curve_rows = []
+    upper_bound = 105
     for method, values in data.items():
         returns = values[:, :, 0]
         means = returns.mean(axis=0)
         spread = returns.std(axis=0, ddof=1)
+        upper_bound = max(upper_bound, float((means + spread).max()) + 1)
+        curve_rows.extend(
+            (method, int(step), *per_seed, mean, sd)
+            for step, per_seed, mean, sd in zip(STEPS, returns.T, means, spread)
+        )
         (line,) = ax.plot(STEPS, means, marker="o", markersize=4, label=NAMES[method])
         ax.fill_between(
             STEPS, means - spread, means + spread, alpha=0.15, color=line.get_color()
@@ -174,15 +181,28 @@ def main():
         xlabel="Training environment steps",
         ylabel="Mean evaluation return",
         xlim=(0, 102_000),
-        ylim=(0, 105),
+        ylim=(0, upper_bound),
         title="Recovery Battle · seeds 1, 2, 3",
     )
     ax.set_xticks(range(0, 100_001, 20_000))
     ax.ticklabel_format(style="plain", axis="x")
     ax.grid(alpha=0.2)
-    ax.legend(title="Mean ± 1 sample SD")
+    ax.legend(title="Line: mean · band: ±1 sample SD")
     fig.savefig(output / "learning_curves.png", dpi=200)
     plt.close(fig)
+
+    with (output / "learning_curve_stats.csv").open("w", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(
+            (
+                "method",
+                "steps",
+                *(f"seed_{seed}" for seed in SEEDS),
+                "mean_reward",
+                "sample_sd",
+            )
+        )
+        writer.writerows(curve_rows)
 
     if {"baseline", "recovery"}.issubset(summary):
         summary["peak_difference"] = (
