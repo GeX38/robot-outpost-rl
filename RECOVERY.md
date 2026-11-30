@@ -12,32 +12,32 @@
 
 ## Обучение и оценка
 
-Каждый вариант обучался на сидах 1, 2 и 3 по 100 000 шагов. Каждые 10 000 шагов проверяли агента на одних и тех же 50 эпизодах с сидами 100000–100049.
+Каждый вариант обучался на сидах 1, 2 и 3 по 100 000 шагов. Каждые 10 000 шагов агент оценивался на одних и тех же 50 эпизодах с сидами 100000–100049.
 
-Среду и Nature CNN взяли из [оригинального репозитория](https://github.com/ZoyaV/robot-outpost-rl). Для Nature CNN и RecoveryNet-21 с историей использовали результаты предыдущих прогонов с теми же сидами и бюджетом.
+В экспериментах использовались исходная среда и реализация Nature CNN. В основной серии кривые Nature CNN и RecoveryNet-21 с историей взяты из предыдущих прогонов с теми же сидами и бюджетом.
 
 ## Полный прогон
 
 После [установки](README.md#установка-и-запуск):
 
 ```bash
-uv run python run_experiment.py --method stages --root runs/repro --export repro-results
+uv run python run_experiment.py --method stages --root runs/repro --export runs/repro/report
 ```
 
-Для одного варианта укажите его имя, например `--method rgb`. Повторный запуск пропускает завершённые прогоны. Веса сохраняются в `runs/repro/`, таблицы и графики — в `repro-results/`:
+Для одного варианта укажите его имя, например `--method rgb`. Повторный запуск пропускает завершённые прогоны. Веса сохраняются в `runs/repro/`, таблицы и графики — в `runs/repro/report/`.
 
 - `submission/learning_curves.png` — Nature CNN и RecoveryNet-21 без истории.
 - `ablation/learning_curves.png` — все пять вариантов.
 
-Замер времени на 10 000 шагах для каждого варианта:
+Замер времени на 10 000 шагах для каждого варианта
 
 ```bash
 uv run python run_experiment.py --method stages --benchmark --root runs/timing
 ```
 
-## Результаты
+## Основная серия
 
-| Вариант | Пик среднего ± SD | Шаг пика | Среднее на 100 000 |
+| Вариант | Пик средней награды ± SD | Шаг пика | Среднее на 100 000 |
 | --- | ---: | ---: | ---: |
 | Nature CNN DQN | 43,64 ± 5,15 | 100 000 | 43,64 |
 | Double DQN без маски | 88,71 ± 3,32 | 90 000 | 85,74 |
@@ -47,15 +47,17 @@ uv run python run_experiment.py --method stages --benchmark --root runs/timing
 
 На 90 000 шагах версия Double DQN с маской набрала на 1,92 балла больше. У RecoveryNet-21 история кадров в этих прогонах результата не улучшила.
 
-Для проверки взяли веса RecoveryNet-21 без истории на 30 000 шагах. На сидах оценки 200000–200499 лучшим оказался чекпоинт сида обучения 3. На отдельной тысяче эпизодов его средняя награда — **99,86 из 100**. Максимум достигнут в 982 эпизодах.
+Для проверки выбран чекпоинт RecoveryNet-21 без истории на 30 000-м шаге. На сидах оценки 200000–200499 лучшим оказался чекпоинт сида обучения 3. На отдельной тысяче эпизодов его средняя награда — **99,86 из 100**. Максимум достигнут в 982 эпизодах.
 
 ```bash
 uv run python validate_recovery.py weights/recovery_no_history_s3.pt \
   --first-seed 300000 --episodes 1000 --scores runs/public-check.csv
 ```
 
-Для нового прогона шаг с лучшей средней наградой указан в `repro-results/submission/summary.json`.
-
 [График всех этапов](results/ablation.png) · [Данные по сидам](results/comparison.csv) · [Оценка чекпоинта по эпизодам](results/holdout/public.csv)
 
-[Повторный прогон](repro-results/submission/learning_curves.png) · [Все пять вариантов](repro-results/ablation/learning_curves.png). На графике повторного прогона показан RecoveryNet-21 с историей кадров.
+## Повторный прогон
+
+На тех же сидах и при том же бюджете версия с историей кадров набрала **99,85 ± 0,25** на 30 000 шагах. Пик Nature CNN DQN — **40,52 ± 8,81** на 100 000 шагах.
+
+[Сравнение с Nature CNN](repro-results/submission/learning_curves.png) · [График всех пяти вариантов](repro-results/ablation/learning_curves.png) · [Данные по сидам](repro-results/ablation/comparison.csv)
