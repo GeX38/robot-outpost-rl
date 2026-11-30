@@ -24,7 +24,10 @@
 uv run python run_experiment.py --method stages --root runs/repro --export repro-results
 ```
 
-Для отдельного варианта укажите, например, `--method rgb`. CSV сохраняются в `repro-results/`, общий график — в `runs/repro/learning_curves.png`.
+Для одного варианта укажите его имя, например `--method rgb`. Повторный запуск пропускает завершённые прогоны. Веса сохраняются в `runs/repro/`, таблицы и графики — в `repro-results/`:
+
+- `submission/learning_curves.png` — Nature CNN и RecoveryNet-21 без истории.
+- `ablation/learning_curves.png` — все пять вариантов.
 
 Замер времени на 10 000 шагах для каждого варианта:
 
@@ -51,6 +54,6 @@ uv run python validate_recovery.py weights/recovery_no_history_s3.pt \
   --first-seed 300000 --episodes 1000 --scores runs/public-check.csv
 ```
 
-Для нового прогона шаг с лучшей средней наградой указан в `runs/repro/summary.json`.
+Для нового прогона шаг с лучшей средней наградой указан в `repro-results/submission/summary.json`.
 
 [График всех этапов](results/ablation.png) · [Данные по сидам](results/comparison.csv) · [Оценка чекпоинта по эпизодам](results/holdout/public.csv)

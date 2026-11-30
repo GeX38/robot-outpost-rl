@@ -99,6 +99,23 @@ def train_command(method, seed, output, args):
     return command
 
 
+def plot_results(root, methods, output):
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "plot_comparison.py"),
+            "--root",
+            str(root),
+            "--methods",
+            *methods,
+            "--output",
+            str(output),
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("runs/comparison"))
@@ -176,7 +193,14 @@ def main():
         print(
             f"Estimated total for these methods, 3 × 100,000 steps: {sum(elapsed.values()) / 120:.2f} h"
         )
-    elif args.method in {"both", "stages"} or (
+    elif args.method == "stages":
+        report_root = args.export.resolve() if args.export else root
+        ablation = report_root / "ablation" if args.export else root
+        plot_results(report_root, methods, ablation)
+        plot_results(
+            report_root, ("baseline", "compact_no_history"), report_root / "submission"
+        )
+    elif args.method == "both" or (
         args.method in {"baseline", "recovery"}
         and all(
             complete(root / method / f"s{seed}")
@@ -184,19 +208,7 @@ def main():
             for seed in SEEDS
         )
     ):
-        plot_methods = methods if args.method == "stages" else ("baseline", "recovery")
-        subprocess.run(
-            [
-                sys.executable,
-                str(ROOT / "plot_comparison.py"),
-                "--root",
-                str(root),
-                "--methods",
-                *plot_methods,
-            ],
-            cwd=ROOT,
-            check=True,
-        )
+        plot_results(root, ("baseline", "recovery"), root)
 
 
 if __name__ == "__main__":
