@@ -1,0 +1,23 @@
+{
+  "seed": 3,
+  "total_steps": 100000,
+  "eval_every": 10000,
+  "eval_episodes": 50,
+  "buffer": 50000,
+  "batch": 64,
+  "width": 64,
+  "lr": 0.0003,
+  "gamma": 0.99,
+  "n_step": 5,
+  "alpha": 0.6,
+  "learning_starts": 1000,
+  "train_every": 4,
+  "gradient_steps": 1,
+  "target_updates": 500,
+  "eps_decay": 40000,
+  "eps_final": 0.05,
+  "prior_mix": 0.7,
+  "threads": 1,
+  "full_actions": false,
+  "no_history": false
+}

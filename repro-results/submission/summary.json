@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "peak_step": 100000,
+    "peak_mean": 40.52,
+    "peak_std": 8.805725410208973,
+    "peak_seed_returns": [
+      31.16,
+      48.64,
+      41.76
+    ],
+    "final_mean": 40.52,
+    "final_std": 8.805725410208973,
+    "final_win_rate": 0.0
+  },
+  "compact": {
+    "peak_step": 30000,
+    "peak_mean": 99.85333333333334,
+    "peak_std": 0.25403411844343404,
+    "peak_seed_returns": [
+      99.56,
+      100.0,
+      100.0
+    ],
+    "final_mean": 90.65333333333332,
+    "final_std": 13.845682840991753,
+    "final_win_rate": 0.7600000000000001
+  }
+}

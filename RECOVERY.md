@@ -57,3 +57,5 @@ uv run python validate_recovery.py weights/recovery_no_history_s3.pt \
 Для нового прогона шаг с лучшей средней наградой указан в `repro-results/submission/summary.json`.
 
 [График всех этапов](results/ablation.png) · [Данные по сидам](results/comparison.csv) · [Оценка чекпоинта по эпизодам](results/holdout/public.csv)
+
+[Повторный прогон](repro-results/submission/learning_curves.png) · [Все пять вариантов](repro-results/ablation/learning_curves.png). На графике повторного прогона показан RecoveryNet-21 с историей кадров.
